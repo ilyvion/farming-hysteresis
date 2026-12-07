@@ -1,3 +1,6 @@
+using GUIScope = ilyvion.Laboratory.UI.GUIScope;
+using ScrollViewStatus = ilyvion.Laboratory.UI.ScrollViewStatus;
+
 namespace FarmingHysteresis;
 
 /// <summary>
@@ -175,8 +178,7 @@ public class MainTabWindow_Hysteresis : MainTabWindow
         }
     }
 
-    private Vector2 messagesScrollPos;
-    private float scrollViewHeight;
+    private readonly ScrollViewStatus _scrollViewStatus = new();
 
     private readonly QuickSearchWidget _quickSearch = new();
     private List<ThingDef>? _filteredHarvestedThingDefs;
@@ -218,24 +220,17 @@ public class MainTabWindow_Hysteresis : MainTabWindow
             tabRect.height - quickSearchRect.height - 5f
         );
 
-        Rect viewRect = new(0f, 0f, tabRect.width - 16f, scrollViewHeight);
-        Widgets.BeginScrollView(listRect, ref messagesScrollPos, viewRect);
+        using var scrollView = GUIScope.ScrollView(listRect, _scrollViewStatus);
+        var viewRect = scrollView.ViewRect;
 
-        var num = 0f;
         foreach (var harvestedThingDef in _filteredHarvestedThingDefs!)
         {
             GUI.color = new Color(1f, 1f, 1f, 0.2f);
-            Widgets.DrawLineHorizontal(0f, num, viewRect.width);
+            Widgets.DrawLineHorizontal(0f, scrollView.Height, viewRect.width);
             GUI.color = Color.white;
 
-            num += DrawPlantRow(harvestedThingDef, num, viewRect);
+            scrollView.Height += DrawPlantRow(harvestedThingDef, scrollView.Height, viewRect);
         }
-
-        if (Event.current.type == EventType.Layout)
-        {
-            scrollViewHeight = num;
-        }
-        Widgets.EndScrollView();
     }
 
     private const float PLANT_ROW_HEIGHT = 52f;
