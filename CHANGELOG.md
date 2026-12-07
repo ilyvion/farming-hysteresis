@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Dependencies
+
+- ilyvion's Laboratory: v0.30.0
+
+> [!IMPORTANT]  
+> This release requires an update to ilyvion's Laboratory!
+
+### Changed
+
+- The 'loaded successfully' messages for the integrations with other mods (Colony Manager Redux, ReGrowth 2, Smart Farming, Vanilla Expanded Framework and Vanilla Plants Expanded - More Plants) are now only written to the log when RimWorld's 'Verbose logging' developer option is on.
+
 ## [0.15.0] - 2026-11-25
 
 ### Dependencies

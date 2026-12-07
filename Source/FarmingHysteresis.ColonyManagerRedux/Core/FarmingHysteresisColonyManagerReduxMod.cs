@@ -16,7 +16,7 @@ public class FarmingHysteresisColonyManagerReduxMod : IlyvionMod
     {
         _ = PatchAll();
 
-        FarmingHysteresisMod.Instance.LogMessage(
+        FarmingHysteresisMod.Instance.LogVerboseMessage(
             "Colony Manager Redux integration loaded successfully!"
         );
     }

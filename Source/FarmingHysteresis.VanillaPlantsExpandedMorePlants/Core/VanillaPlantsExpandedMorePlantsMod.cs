@@ -15,7 +15,7 @@ public class VanillaPlantsExpandedMorePlantsMod : IlyvionMod
     {
         _ = PatchAll(Constants.Id);
 
-        FarmingHysteresisMod.Instance.LogMessage(
+        FarmingHysteresisMod.Instance.LogVerboseMessage(
             "\"Vanilla Plants Expanded - More Plants\" interop loaded successfully!"
         );
     }

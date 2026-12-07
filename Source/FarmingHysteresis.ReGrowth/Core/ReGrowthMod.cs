@@ -17,6 +17,8 @@ public class ReGrowthMod : IlyvionMod
 
         FarmingHysteresisMod.AddAllowSowVeto(ReGrowthSmartFarmingIntegration.Cooperation.AllowSow);
 
-        FarmingHysteresisMod.Instance.LogMessage("\"ReGrowth 2\" interop loaded successfully!");
+        FarmingHysteresisMod.Instance.LogVerboseMessage(
+            "\"ReGrowth 2\" interop loaded successfully!"
+        );
     }
 }

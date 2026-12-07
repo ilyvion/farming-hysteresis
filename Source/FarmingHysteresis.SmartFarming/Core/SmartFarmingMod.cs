@@ -17,6 +17,8 @@ public class SmartFarmingMod : IlyvionMod
 
         FarmingHysteresisMod.AddAllowSowVeto(SmartFarmingIntegration.Cooperation.AllowSow);
 
-        FarmingHysteresisMod.Instance.LogMessage("\"Smart Farming\" interop loaded successfully!");
+        FarmingHysteresisMod.Instance.LogVerboseMessage(
+            "\"Smart Farming\" interop loaded successfully!"
+        );
     }
 }

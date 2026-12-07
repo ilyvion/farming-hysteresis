@@ -18,7 +18,7 @@ public class VanillaExpandedFrameworkMod : Mod
     public VanillaExpandedFrameworkMod(ModContentPack content)
         : base(content)
     {
-        FarmingHysteresisMod.Instance.LogMessage(
+        FarmingHysteresisMod.Instance.LogVerboseMessage(
             "Vanilla Expanded Framework dual-crop support loaded successfully!"
         );
     }
