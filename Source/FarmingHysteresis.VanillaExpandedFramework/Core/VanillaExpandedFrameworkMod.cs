@@ -9,7 +9,7 @@ namespace FarmingHysteresis.VanillaExpandedFramework;
 /// which is consumed elsewhere if and only if something (currently only the CMR integration)
 /// asks for it.
 /// </summary>
-public class VanillaExpandedFrameworkMod : Mod
+public class VanillaExpandedFrameworkMod : IlyvionMod
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="VanillaExpandedFrameworkMod"/> class.
