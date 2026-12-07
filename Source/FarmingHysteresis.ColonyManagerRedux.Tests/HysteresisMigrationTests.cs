@@ -248,8 +248,32 @@ internal sealed class CmrMigrationGameComponentStatusDefaultTests
     public static void FreshComponentDefaultsToMigratedNotNotGated() =>
         Expect.AreEqual(
             CmrMigrationGateStatus.Migrated,
-            new CmrMigrationGameComponent(null!).Status
+            FreshComponentStatusWithTakeover(takeOverHysteresisControl: true)
         );
+
+    [Test]
+    public static void FreshComponentDefaultsToDeclinedWhenTakeoverIsOff() =>
+        Expect.AreEqual(
+            CmrMigrationGateStatus.Declined,
+            FreshComponentStatusWithTakeover(takeOverHysteresisControl: false)
+        );
+
+    private static CmrMigrationGateStatus FreshComponentStatusWithTakeover(
+        bool takeOverHysteresisControl
+    )
+    {
+        var settings = ManagerSettings_FarmingHysteresis.Instance!;
+        var original = settings.TakeOverHysteresisControl;
+        try
+        {
+            settings.TakeOverHysteresisControl = takeOverHysteresisControl;
+            return new CmrMigrationGameComponent(null!).Status;
+        }
+        finally
+        {
+            settings.TakeOverHysteresisControl = original;
+        }
+    }
 
     [Test]
     public static void ComputeDefaultStatusIsMigratedWhenTakeoverStartsOn() =>
