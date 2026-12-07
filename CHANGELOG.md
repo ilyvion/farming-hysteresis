@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The 'loaded successfully' messages for the integrations with other mods (Colony Manager Redux, ReGrowth 2, Smart Farming, Vanilla Expanded Framework and Vanilla Plants Expanded - More Plants) are now only written to the log when RimWorld's 'Verbose logging' developer option is on.
 
+### Fixed
+
+- On RimWorld 1.3 and 1.4, loading a save no longer logs a 'No bounds transferred from old game' warning for maps where global bounds were never used.
+
 ## [0.15.0] - 2026-11-25
 
 ### Dependencies

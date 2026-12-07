@@ -173,6 +173,11 @@ public class FarmingHysteresisMapComponent : MapComponent, ILoadReferenceable
                 LookMode.Value
             );
 
+            if (globalLowerBoundValues == null && globalUpperBoundValues == null)
+            {
+                return;
+            }
+
             if (globalLowerBoundValues == null || globalUpperBoundValues == null)
             {
                 FarmingHysteresisMod.Instance.LogWarning(
